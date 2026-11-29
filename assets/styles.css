@@ -89,6 +89,10 @@ button { font: inherit; color: inherit; }
 .toggle { display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border-radius: var(--radius-pill); }
 .toggle__seg { flex: 1; min-height: 48px; border: 0; background: transparent; border-radius: var(--radius-pill); font-weight: 800; font-size: 16px; letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
 .toggle__seg[aria-selected="true"] { background: var(--text-primary); color: #fff; }
+.groups { display: flex; flex-direction: column; gap: 32px; }
+.group__title { font-weight: 800; font-size: 22px; line-height: 1.05; text-transform: uppercase; margin: 0; }
+.group--bad .group__title { color: var(--accent-strong); } .group--good .group__title { color: var(--safe); }
+.group__sub { font-size: 14px; line-height: 1.3; margin: 6px 0 14px; color: var(--text-muted); }
 .cards { display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--line); }
 .card { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-bottom: 1px solid var(--line); }
 .t-bad { color: var(--accent-strong); } .t-good { color: var(--safe); }

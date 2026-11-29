@@ -21,17 +21,28 @@
     $$('.toggle__seg').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pet === pet)));
     const list = $('#cards');
     list.innerHTML = '';
-    for (const it of window.GUIDE[pet]) {
-      const el = document.createElement('article');
-      el.className = `card ${it.bad ? 'card--bad' : 'card--good'}`;
-      const media = it.img
-        ? `<div class="card__media"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
-        : `<div class="card__media card__media--emoji" aria-hidden="true">${it.emoji}</div>`;
-      el.innerHTML = `${media}<div class="card__body">
-          <h3 class="card__title">${esc(it.name)}<span class="sr-only">${it.bad ? ': краще не давати' : ': можна трохи'}</span></h3>
-          <p class="card__text">${esc(it.text)}</p>
-        </div>`;
-      list.appendChild(el);
+    const groups = [
+      { bad: true, title: 'Шкідливі продукти', sub: 'Краще не давати' },
+      { bad: false, title: 'Корисні продукти', sub: 'Можна трохи як ласощі' }
+    ];
+    for (const g of groups) {
+      const sec = document.createElement('section');
+      sec.className = `group group--${g.bad ? 'bad' : 'good'}`;
+      sec.innerHTML = `<h3 class="group__title">${g.title}</h3><p class="group__sub">${g.sub}</p><div class="cards"></div>`;
+      const box = sec.querySelector('.cards');
+      for (const it of window.GUIDE[pet].filter(i => !!i.bad === g.bad)) {
+        const el = document.createElement('article');
+        el.className = `card ${it.bad ? 'card--bad' : 'card--good'}`;
+        const media = it.img
+          ? `<div class="card__media"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
+          : `<div class="card__media card__media--emoji" aria-hidden="true">${it.emoji}</div>`;
+        el.innerHTML = `${media}<div class="card__body">
+            <h4 class="card__title">${esc(it.name)}</h4>
+            <p class="card__text">${esc(it.text)}</p>
+          </div>`;
+        box.appendChild(el);
+      }
+      list.appendChild(sec);
     }
   }
   $$('.toggle__seg').forEach(b => b.addEventListener('click', () => { pet = b.dataset.pet; renderGuide(); }));
