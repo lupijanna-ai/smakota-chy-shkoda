@@ -13,31 +13,14 @@
 </head>
 <body>
   <!-- ГОЛОВНА -->
-  <main id="home" class="screen" data-screen="home">
+  <main id="home" class="screen screen--home" data-screen="home">
+    <img class="home__cat" src="assets/img/home-cat.webp" alt="Кошеня з цікавістю зазирає в кадр" width="203" height="234">
     <header class="topbar">
       <a class="logo" href="#/"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="104" height="47"></a>
     </header>
 
-    <section class="xray" aria-label="Рентген частування: шоколад">
-      <span class="xray__label xray__label--l">Як бачимо ми</span>
-      <span class="xray__label xray__label--r">Рентген</span>
-      <div class="xray__stage">
-        <img class="xray__img" src="assets/img/chocolate.webp" alt="Плитка шоколаду">
-        <img class="xray__img xray__img--x" src="assets/img/chocolate-xray.webp" alt="" aria-hidden="true">
-        <div class="xray__line" aria-hidden="true"><span class="xray__handle">⟷</span></div>
-      </div>
-      <ul class="xray__notes" aria-live="polite">
-        <li data-at="15">теобромін</li>
-        <li data-at="40">серце б’ється частіше</li>
-        <li data-at="65">блювання і тремор</li>
-      </ul>
-      <img class="xray__pet" src="assets/img/dog.webp" alt="Песик визирає з-під краю">
-      <span class="xray__hint">← Тягни, щоб просвітити</span>
-      <input class="xray__range" type="range" min="0" max="100" value="82" aria-label="Пересуньте ліворуч, щоб просвітити шоколад">
-    </section>
-
     <div class="intro">
-      <h1 class="h1">Не кожен смаколик із кошика підходить <span class="accent">хвостику</span></h1>
+      <h1 class="h2">Шлях до серця<br>не завжди лежить через шлунок</h1>
       <p class="body muted">Ми пригощаємо котів і собак зі свого столу з любові. Просвічуємо, що ховається в частуванні, і підказуємо, чим його замінити.</p>
     </div>
 
@@ -45,7 +28,8 @@
       <a class="btn btn--primary" href="#/gra">Зіграти</a>
       <a class="btn btn--secondary" href="#/dovidnyk">Відкрити довідник</a>
     </nav>
-    <p class="small muted foot">Навчальна концепція кампанії для «Сільпо» · ЛНАМ</p>
+    <img class="home__dog" src="assets/img/home-dog.webp" alt="Песик дивиться вгору" width="211" height="264">
+    <p class="small muted foot">Навчальна концепція кампанії для «Сільпо»<br>Дизайнерка Анна Лупій · Керівниця Катя Дідик<br>ЛНАМ · 2026</p>
   </main>
 
   <!-- ДОВІДНИК -->
@@ -55,15 +39,12 @@
       <a class="logo logo--sm" href="#/"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="88" height="40"></a>
     </header>
     <h2 class="h2">Довідник</h2>
-    <p class="body muted">Оберіть, кого пригощаєте. Торкніться червоної картки, щоб просвітити продукт.</p>
+    <p class="body muted">Оберіть, кого пригощаєте. Червоне — краще не давати, зелене — можна трохи як ласощі.</p>
     <div class="toggle" role="tablist" aria-label="Тварина">
       <button class="toggle__seg" role="tab" data-pet="cats" aria-selected="false">Коти</button>
       <button class="toggle__seg" role="tab" data-pet="dogs" aria-selected="true">Собаки</button>
     </div>
-    <h3 class="h3 section-title"><span class="dot dot--bad"></span>Краще не давати</h3>
-    <div class="cards" id="cards-bad"></div>
-    <h3 class="h3 section-title"><span class="dot dot--good"></span>Можна трохи як ласощі</h3>
-    <div class="cards" id="cards-good"></div>
+    <div class="cards" id="cards"></div>
     <aside class="note small">
       <strong>Головне правило.</strong> Ласощі — не більше 10% денного раціону. Якщо тварина з’їла щось небезпечне або має хронічну хворобу, зверніться до ветеринара.
     </aside>
@@ -84,24 +65,29 @@
       <div><span class="label muted">Бали</span><b class="score" id="score">0</b></div>
       <div class="hud__r"><span class="label muted">Час</span><b class="score accent" id="time">0:30</b></div>
     </div>
-    <div class="field" id="field" aria-label="Ігрове поле: торкніться доріжки, щоб перемістити песика">
+    <div class="field" id="field" aria-label="Ігрове поле: торкніться доріжки, щоб перемістити героя">
       <div class="lane" data-lane="0"></div><div class="lane" data-lane="1"></div><div class="lane" data-lane="2"></div>
-      <div class="dog" id="dog"><img src="assets/img/corgi.webp" alt="Песик"></div>
+      <div class="dog" id="dog"><img src="assets/img/corgi.webp" alt="Песик" id="dog-img"></div>
       <div class="pop" id="pop" aria-live="polite"></div>
 
       <div class="overlay" id="ov-start">
         <h2 class="h2 light">Лови смаколики</h2>
-        <p class="body">Лови <span class="emo">🥕 🥒 🍎</span><br>Оминай <span class="emo">🍫 🍇 🧅</span></p>
-        <p class="small light-muted">Бал — за спіймане корисне й за оминене шкідливе. Торкайся доріжки або кнопок унизу.</p>
-        <button class="btn btn--primary" id="btn-start">Почати</button>
+        <p class="body">Перевір свої знання: які продукти шкідливі, а які корисні. Лови корисне й оминай шкідливе. Якщо не знаєш, зазирни в довідник.</p>
+        <span class="label light-muted">За кого граєш?</span>
+        <div class="pick">
+          <button class="pick__btn" data-pick="dogs"><img src="assets/img/corgi.webp" alt=""><span>Песик</span></button>
+          <button class="pick__btn" data-pick="cats"><img src="assets/img/cat.webp" alt=""><span>Котик</span></button>
+        </div>
+        <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
       </div>
       <div class="overlay" id="ov-bad" hidden>
-        <span class="big-emo" id="bad-emo"></span>
+        <div class="big-emo" id="bad-emo"></div>
         <h2 class="h2 light" id="bad-title">Ой!</h2>
         <p class="body" id="bad-text"></p>
         <p class="small light-muted">Рахунок: <b id="bad-score">0</b></p>
         <button class="btn btn--primary" data-restart>Зіграти ще</button>
         <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
+        <button class="linkbtn" data-repick>Змінити тварину</button>
       </div>
       <div class="overlay" id="ov-end" hidden>
         <span class="label light-muted">Раунд завершено</span>
@@ -109,6 +95,7 @@
         <p class="body" id="end-text"></p>
         <button class="btn btn--primary" data-restart>Зіграти ще</button>
         <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
+        <button class="linkbtn" data-repick>Змінити тварину</button>
       </div>
     </div>
     <div class="controls">

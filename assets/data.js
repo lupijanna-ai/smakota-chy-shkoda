@@ -1,70 +1,83 @@
-// Довідник «Смакота чи шкода?»: короткі факти з ветеринарних джерел.
-// Посилання на джерела в масиві SOURCES, у картках — їхні ключі.
+// Довідник «Смакота чи шкода?».
+// Перелік шкідливих продуктів узято з pawsoff.co.nz (Новозеландська ветеринарна асоціація)
+// і звірено з Merck Veterinary Manual та ASPCA. Ключі джерел — у полі src.
+//
+// Як замінити емодзі на фото: покладіть файл у assets/img/<назва>.webp (прозорий фон)
+// і допишіть продукту img: '<назва>'. Тоді фото з’явиться і в довіднику, і в грі.
 window.SOURCES = {
+  pawsoff: { label: 'NZVA / Paws Off: Stop! These ingredients are not nice for pets', url: 'https://pawsoff.co.nz/ingredients.htm' },
   merckChoc: { label: 'Merck Veterinary Manual: Chocolate toxicosis', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals' },
-  merckGrape: { label: 'Merck Veterinary Manual: Raisin and grape toxicosis in dogs', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs' },
+  merckXylitol: { label: 'Merck Veterinary Manual: Xylitol toxicosis in dogs', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs' },
+  merckGrape: { label: 'Merck Veterinary Manual: Raisin and grape toxicosis', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs' },
   merckAllium: { label: 'Merck Veterinary Manual: Garlic and onion (Allium) toxicosis', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals' },
+  merckDough: { label: 'Merck Veterinary Manual: Bread dough toxicosis', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/bread-dough-toxicosis-in-animals' },
+  merckAlcohol: { label: 'Merck Veterinary Manual: Toxicoses from alcohols', url: 'https://www.merckvetmanual.com/toxicology/toxicoses-from-household-hazards/toxicoses-from-alcohols-in-animals' },
+  merckMacadamia: { label: 'Merck Veterinary Manual: Macadamia nut toxicosis in dogs', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs' },
+  merckAvocado: { label: 'Merck Veterinary Manual: Avocado toxicosis', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/avocado-toxicosis-in-animals' },
   aspca: { label: 'ASPCA: People foods to avoid feeding your pets', url: 'https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets' },
   akc: { label: 'AKC: Fruits and vegetables dogs can and can’t eat', url: 'https://www.akc.org/expert-advice/nutrition/fruits-vegetables-dogs-can-and-cant-eat/' },
-  catsMilk: { label: 'Cats Protection: Are cats lactose intolerant?', url: 'https://www.cats.org.uk/cats-blog/are-cats-lactose-intolerant' },
-  hillsMilk: { label: 'Hill’s Pet: Can cats drink milk?', url: 'https://www.hillspet.com/cat-care/nutrition-feeding/can-cats-drink-milk' }
+  catsMilk: { label: 'Cats Protection: Are cats lactose intolerant?', url: 'https://www.cats.org.uk/cats-blog/are-cats-lactose-intolerant' }
 };
+
+// Спільні описи шкідливих продуктів (однакові для котів і собак, якщо не вказано інакше).
+const BAD = {
+  chocolate: { name: 'Шоколад', emoji: '🍫', img: 'chocolate', src: ['pawsoff', 'merckChoc'],
+    text: 'Містить теобромін і кофеїн. Тварини виводять їх дуже повільно: блювання, тремор, порушення серцевого ритму. Що темніший шоколад, то небезпечніший.' },
+  xylitol: { name: 'Ксиліт', emoji: '🍬', src: ['pawsoff', 'merckXylitol'],
+    text: 'Цукрозамінник у жуйці, льодяниках і деяких арахісових пастах. У собак різко знижує цукор у крові й може зруйнувати печінку.' },
+  onion: { name: 'Цибуля', emoji: '🧅', img: 'onion', src: ['pawsoff', 'merckAllium'],
+    text: 'Руйнує еритроцити й може спричинити анемію. Небезпечні всі частини рослини, і сира, і смажена, і сушена цибуля.' },
+  garlic: { name: 'Часник', emoji: '🧄', src: ['pawsoff', 'merckAllium'],
+    text: 'Родич цибулі з тією ж дією на еритроцити. Часниковий порошок концентрованіший за свіжий часник.' },
+  leek: { name: 'Цибуля-порей', emoji: '🥬', src: ['pawsoff', 'merckAllium'],
+    text: 'Теж із родини цибулевих: пошкоджує еритроцити. Найризикованіші сушений порей і порошок.' },
+  grapes: { name: 'Виноград і родзинки', emoji: '🍇', img: 'grapes', src: ['pawsoff', 'merckGrape'],
+    text: 'Можуть спричинити гостре ураження нирок. Безпечної кількості не встановлено, а родзинки й інші сушені ягоди ще концентрованіші.' },
+  caffeine: { name: 'Кава й кофеїн', emoji: '☕', src: ['pawsoff', 'merckChoc'],
+    text: 'Кава, чай, енергетики й деякі ліки. Тварини значно чутливіші до кофеїну, ніж люди: неспокій, прискорене серцебиття, судоми.' },
+  alcohol: { name: 'Алкоголь', emoji: '🍷', src: ['pawsoff', 'merckAlcohol'],
+    text: 'Навіть невелика кількість небезпечна: блювання, судоми, пригнічення дихання. Прихований алкоголь буває в десертах і соусах.' },
+  dough: { name: 'Сире дріжджове тісто', emoji: '🍞', src: ['pawsoff', 'merckDough'],
+    text: 'Тісто підходить у теплому шлунку, розтягує його й утворює спирт. Можливі здуття й алкогольне отруєння.' },
+  macadamia: { name: 'Горіхи макадамії', emoji: '🌰', src: ['pawsoff', 'merckMacadamia'],
+    text: 'У собак спричиняють слабкість задніх лап, тремор, блювання й жар. Мигдаль і фісташки ризиковані через закупорку кишківника.' },
+  stone: { name: 'Кісточкові фрукти', emoji: '🍑', src: ['pawsoff', 'aspca'],
+    text: 'Персики, сливи, абрикоси. Кісточка може застрягнути в горлі чи кишківнику, а ще містить сполуки, з яких утворюється ціанід.' },
+  avocado: { name: 'Авокадо', emoji: '🥑', src: ['pawsoff', 'merckAvocado'],
+    text: 'Жирна м’якоть може спричинити блювання й діарею, а велика кісточка небезпечна закупоркою.' },
+  milk: { name: 'Коров’яче молоко', emoji: '🥛', img: 'milk', src: ['catsMilk', 'aspca'],
+    text: 'Багато дорослих котів погано перетравлюють лактозу. Молоко може спричинити діарею, здуття й біль у животі.' }
+};
+const bad = (key, extra) => Object.assign({ id: key, bad: true }, BAD[key], extra);
 
 window.GUIDE = {
   dogs: [
-    { id: 'chocolate', name: 'Шоколад', emoji: '🍫', img: 'chocolate', bad: true, hidden: 'теобромін',
-      text: 'Містить теобромін і кофеїн. Собаки виводять їх дуже повільно, тож можливі блювання, тремор, прискорене серцебиття й порушення серцевого ритму. Що темніший шоколад, то він небезпечніший.',
-      src: ['merckChoc', 'aspca'] },
-    { id: 'grapes', name: 'Виноград і родзинки', emoji: '🍇', img: 'grapes', bad: true, hidden: 'нирки',
-      text: 'Можуть спричинити гостре ураження нирок. Чутливість у собак різна, і безпечної кількості не встановлено, тому навіть кілька ягід — ризик.',
-      src: ['merckGrape', 'aspca'] },
-    { id: 'onion', name: 'Цибуля й часник', emoji: '🧅', img: 'onion', bad: true, hidden: 'еритроцити',
-      text: 'Сполуки сірки руйнують еритроцити й можуть спричинити анемію. Небезпечні і сира, і смажена, і сушена цибуля, а ознаки часто з’являються лише через кілька днів.',
-      src: ['merckAllium', 'aspca'] },
-    { id: 'chips', name: 'Чипси', emoji: '🥔', img: 'chips', bad: true, hidden: 'сіль і жир',
-      text: 'Через високий вміст солі та жиру можуть спричинити розлад травлення, сильну спрагу, а жирна їжа підвищує ризик запалення підшлункової залози.',
-      src: ['aspca'] },
-    { id: 'carrot', name: 'Морква', emoji: '🥕', bad: false,
-      text: 'Сира або варена, невеликими шматочками без солі, олії й приправ. Хрумке низькокалорійне ласощі.',
-      src: ['akc'] },
-    { id: 'cucumber', name: 'Огірок', emoji: '🥒', bad: false,
-      text: 'Свіжий, невеликими шматочками. Мариновані й солоні огірки не підходять.',
-      src: ['akc'] },
-    { id: 'apple', name: 'Яблуко', emoji: '🍎', bad: false,
-      text: 'Тонкі скибочки без серцевини й насіння. Насіння містить сполуки, з яких утворюється ціанід, а серцевиною можна вдавитися.',
-      src: ['akc'] }
+    bad('chocolate'), bad('xylitol'), bad('grapes'), bad('onion'), bad('garlic'), bad('leek'),
+    bad('macadamia'), bad('caffeine'), bad('alcohol'), bad('dough'), bad('stone'), bad('avocado'),
+    { id: 'carrot', name: 'Морква', emoji: '🥕', img: 'carrot', bad: false, src: ['akc'],
+      text: 'Сира або варена, невеликими шматочками без солі, олії й приправ.' },
+    { id: 'cucumber', name: 'Огірок', emoji: '🥒', bad: false, src: ['akc'],
+      text: 'Свіжий, невеликими шматочками. Мариновані й солоні огірки не підходять.' },
+    { id: 'apple', name: 'Яблуко', emoji: '🍎', bad: false, src: ['akc'],
+      text: 'Тонкі скибочки без серцевини й насіння.' },
+    { id: 'chicken', name: 'Варена курка', emoji: '🍗', bad: false, src: ['aspca'],
+      text: 'Невеликий шматочок без шкіри, кісток, солі та приправ.' }
   ],
   cats: [
-    { id: 'milk', name: 'Коров’яче молоко', emoji: '🥛', img: 'milk', bad: true, hidden: 'лактоза',
-      text: 'Багато дорослих котів погано перетравлюють лактозу. Молоко може спричинити розлад травлення: діарею, здуття, біль у животі. Це не отруєння, а саме проблема з травленням.',
-      src: ['catsMilk', 'hillsMilk'] },
-    { id: 'onion', name: 'Цибуля й часник', emoji: '🧅', img: 'onion', bad: true, hidden: 'еритроцити',
-      text: 'Коти особливо чутливі: сполуки сірки пошкоджують еритроцити й можуть спричинити анемію. Небезпечні також цибулевий порошок і соуси з ним.',
-      src: ['merckAllium', 'aspca'] },
-    { id: 'chocolate', name: 'Шоколад', emoji: '🍫', img: 'chocolate', bad: true, hidden: 'теобромін',
-      text: 'Теобромін і кофеїн токсичні й для котів: блювання, неспокій, порушення серцевого ритму. Коти рідко його їдять, але краще тримати шоколад подалі.',
-      src: ['merckChoc', 'aspca'] },
-    { id: 'chips', name: 'Чипси', emoji: '🥔', img: 'chips', bad: true, hidden: 'сіль і жир',
-      text: 'Сіль, жир і приправи (часто з цибулею чи часником) можуть спричинити розлад травлення у котів так само, як і в собак.',
-      src: ['aspca'] },
-    { id: 'chicken', name: 'Варена курка чи індичка', emoji: '🍗', bad: false,
-      text: 'Невеликий шматочок вареного м’яса без шкіри, кісток, солі та приправ.',
-      src: ['aspca'] },
-    { id: 'egg', name: 'Варене яйце', emoji: '🥚', bad: false,
-      text: 'Тільки повністю зварене, без солі. Сирі яйця коту давати не варто.',
-      src: ['aspca'] },
-    { id: 'treat', name: 'Ласощі для котів', emoji: '🐾', bad: false,
-      text: 'Готові ласощі, зроблені саме для котів, найпростіше дозувати. Дотримуйтеся норми з упаковки.',
-      src: [] }
+    bad('chocolate'), bad('milk'), bad('grapes'), bad('onion'), bad('garlic'), bad('leek'),
+    bad('caffeine'), bad('alcohol'), bad('dough'), bad('stone'), bad('avocado'),
+    { id: 'chicken', name: 'Варена курка чи індичка', emoji: '🍗', bad: false, src: ['aspca'],
+      text: 'Невеликий шматочок вареного м’яса без шкіри, кісток, солі та приправ.' },
+    { id: 'fish', name: 'Варена риба', emoji: '🐟', bad: false, src: ['aspca'],
+      text: 'Трохи звареної риби без кісток і приправ. Сира риба не підходить.' },
+    { id: 'egg', name: 'Варене яйце', emoji: '🥚', bad: false, src: ['aspca'],
+      text: 'Тільки повністю зварене, без солі. Сирі яйця коту давати не варто.' },
+    { id: 'carrot', name: 'Варена морква', emoji: '🥕', img: 'carrot', bad: false, src: ['aspca'],
+      text: 'Кілька м’яких шматочків без солі й олії, як різноманітність, а не основна їжа.' }
   ]
 };
 
-// Для гри: що ловити й що оминати.
-window.GAME_ITEMS = [
-  { e: '🥕', good: true, name: 'Морква', tip: 'Ловимо! Невеликі шматочки без приправ.' },
-  { e: '🥒', good: true, name: 'Огірок', tip: 'Ловимо! Свіжий, не маринований.' },
-  { e: '🍎', good: true, name: 'Яблуко', tip: 'Ловимо! Без серцевини й насіння.' },
-  { e: '🍫', good: false, name: 'Шоколад', tip: 'У шоколаді є теобромін. Собаки виводять його дуже повільно, тому можливі блювання, тремор і порушення серцевого ритму.' },
-  { e: '🍇', good: false, name: 'Виноград', tip: 'Виноград і родзинки можуть спричинити гостре ураження нирок у собак. Безпечної кількості не встановлено.' },
-  { e: '🧅', good: false, name: 'Цибуля', tip: 'Цибуля пошкоджує еритроцити й може спричинити анемію, навіть якщо вона смажена чи сушена.' }
-];
+// У грі падають ті самі продукти, що й у довіднику для обраної тварини.
+// Порей, тісто й макадамія поки не падають: їхні емодзі можна сплутати з іншим
+// (зелень, хліб, каштан). Додайте фото й приберіть їх із цього списку.
+window.GAME_SKIP = ['leek', 'dough', 'macadamia'];
