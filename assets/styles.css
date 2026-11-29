@@ -100,7 +100,9 @@ button { font: inherit; color: inherit; }
 .card--bad .card__title { color: var(--accent-strong); }
 .card--good .card__title { color: var(--safe); }
 .card__text { font-size: 13px; line-height: 1.35; margin: 0; color: var(--text-muted); }
-.note { background: var(--bg-surface); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; }
+.note { background: var(--bg-surface); padding: 14px 16px; border-radius: 6px; display: flex; flex-direction: column; gap: 10px; }
+.note__title { font-weight: 800; font-size: 15px; line-height: 1.1; text-transform: uppercase; margin: 0; }
+.note p { margin: 0; }
 .sources summary { cursor: pointer; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; padding: 8px 0; }
 .sources ul { padding-left: 18px; margin: 8px 0 0; display: grid; gap: 6px; }
 .sources a { word-break: break-word; }
