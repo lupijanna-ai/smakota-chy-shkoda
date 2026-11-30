@@ -61,7 +61,7 @@
   const field = $('#field'), dogEl = $('#dog'), dogImg = $('#dog-img'), pop = $('#pop');
   const scoreEl = $('#score'), timeEl = $('#time');
   const ovStart = $('#ov-start'), ovBad = $('#ov-bad'), ovEnd = $('#ov-end');
-  const HEROES = { dogs: { src: 'assets/img/corgi.webp', alt: 'Песик' }, cats: { src: 'assets/img/cat.webp', alt: 'Котик' } };
+  const HEROES = { dogs: { src: 'assets/img/pick-dog.webp', alt: 'Песик' }, cats: { src: 'assets/img/pick-cat.webp', alt: 'Котик' } };
   const gamePool = p => window.GUIDE[p].filter(i => !(window.GAME_SKIP || []).includes(i.id));
   const visual = it => it.img ? `<img src="${imgSrc(it.img)}" alt="">` : it.emoji;
   let GOOD = [], BAD = [];
