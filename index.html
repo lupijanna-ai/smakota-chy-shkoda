@@ -9,7 +9,8 @@
   <link rel="preload" href="assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/FixelDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="assets/img/paw.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
 <body>
   <!-- ГОЛОВНА -->
@@ -71,15 +72,19 @@
       <div class="dog" id="dog"><img src="assets/img/corgi.webp" alt="Песик" id="dog-img"></div>
       <div class="pop" id="pop" aria-live="polite"></div>
 
-      <div class="overlay" id="ov-start">
-        <h2 class="h2 light">Лови смаколики</h2>
-        <p class="body">Перевір свої знання: які продукти шкідливі, а які корисні. Лови корисне й оминай шкідливе. Якщо не знаєш, зазирни в довідник.</p>
-        <span class="label light-muted">За кого граєш?</span>
-        <div class="pick">
-          <button class="pick__btn" data-pick="dogs"><span>Песик</span><img src="assets/img/pick-dog.webp" alt=""></button>
-          <button class="pick__btn" data-pick="cats"><span>Котик</span><img src="assets/img/pick-cat.webp" alt=""></button>
+      <div class="overlay overlay--start" id="ov-start">
+        <div class="ov-group">
+          <h2 class="h2 light">Лови смаколики</h2>
+          <p class="body">Перевір свої знання, лови корисне й оминай шкідливе. Якщо не знаєш, зазирни у довідник</p>
         </div>
-        <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
+        <div class="ov-group">
+          <span class="label light-muted">За кого граєш?</span>
+          <div class="pick">
+            <button class="pick__btn" data-pick="dogs"><span>Песик</span><img src="assets/img/pick-dog.webp" alt=""></button>
+            <button class="pick__btn" data-pick="cats"><span>Котик</span><img src="assets/img/pick-cat.webp" alt=""></button>
+          </div>
+          <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
+        </div>
       </div>
       <div class="overlay" id="ov-bad" hidden>
         <div class="big-emo" id="bad-emo"></div>

@@ -161,3 +161,10 @@ button { font: inherit; color: inherit; }
 .dog.is-cat img { width: min(112px, 92%); }
 .overlay .btn { min-height: 50px; padding: 12px 20px; }
 .overlay .h2 { font-size: 22px; } .overlay .body { font-size: 15px; }
+/* Старт гри — за Figma «Гра / Вибір тварини» */
+.overlay--start { gap: 30px; }
+.ov-group { display: flex; flex-direction: column; gap: 12px; }
+.overlay--start .h2 { font-size: 26px; line-height: 1.04; letter-spacing: -0.005em; }
+.overlay--start .body { font-size: 16px; line-height: 1.35; color: #fff; }
+.overlay--start .label { font-size: 16px; line-height: 1; letter-spacing: .02em; color: rgba(255,255,255,.7); }
+.overlay--start .btn { min-height: 44px; padding: 10px 24px; }
