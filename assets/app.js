@@ -165,7 +165,7 @@
       this.running = false; cancelAnimationFrame(this.raf);
       $('#bad-emo').innerHTML = visual(def);
       $('#bad-title').textContent = `${def.name} — шкода`;
-      $('#bad-text').textContent = def.text;
+      $('#bad-text').textContent = def.gameText || def.text;
       $('#bad-score').textContent = this.score;
       this.showOverlay(ovBad);
     },
