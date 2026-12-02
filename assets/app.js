@@ -63,6 +63,7 @@
   const ovStart = $('#ov-start'), ovBad = $('#ov-bad'), ovEnd = $('#ov-end');
   const HEROES = { dogs: { src: 'assets/img/pick-dog.webp', alt: 'Песик' }, cats: { src: 'assets/img/pick-cat.webp', alt: 'Котик' } };
   const gamePool = p => window.GUIDE[p].filter(i => !(window.GAME_SKIP || []).includes(i.id));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const visual = it => it.img ? `<img src="${imgSrc(it.img)}" alt="">` : it.emoji;
   let GOOD = [], BAD = [];
 
@@ -85,6 +86,7 @@
       this.showOverlay(null);
       this.running = true; this.score = 0; this.caught = 0;
       this.timeLeft = ROUND; this.elapsed = 0; this.spawnIn = 400; this.last = performance.now();
+      this.goodBag = []; this.badBag = [];
       this.setLane(1); this.updateHud();
       this.raf = requestAnimationFrame(t => this.tick(t));
     },
@@ -111,8 +113,11 @@
       const free = [0, 1, 2].filter(l => !used.has(l));
       if (!free.length) return;
       const lane = free[Math.floor(Math.random() * free.length)];
-      const from = Math.random() < 0.5 ? GOOD : BAD;
-      const def = from[Math.floor(Math.random() * from.length)];
+      // «Мішечки»: кожен продукт випадає по разу, перш ніж почнуться повтори
+      const good = Math.random() < 0.5;
+      const bag = good ? this.goodBag : this.badBag;
+      if (!bag.length) bag.push(...shuffle(good ? GOOD : BAD));
+      const def = bag.pop();
       const el = document.createElement('div');
       el.className = 'item'; el.innerHTML = visual(def); el.setAttribute('aria-hidden', 'true');
       el.dataset.good = def.bad ? '0' : '1';
@@ -128,9 +133,10 @@
       this.elapsed += dt; this.timeLeft -= dt;
       const H = field.clientHeight;
       const progress = Math.min(1, this.elapsed / ROUND);
-      const speed = H * (0.34 + 0.32 * progress); // px/с: ~3 с на падіння на початку, ~1.5 с наприкінці
+      // Швидкість у висотах поля за секунду: ~4,5 с на падіння на старті, ~2,6 с наприкінці (не швидше)
+      const speed = H * Math.min(0.38, 0.22 + 0.16 * progress);
       this.spawnIn -= dt * 1000;
-      if (this.spawnIn <= 0) { this.spawn(); this.spawnIn = 950 - 400 * progress; }
+      if (this.spawnIn <= 0) { this.spawn(); this.spawnIn = 1350 - 450 * progress; }
 
       const dogBox = dogEl.getBoundingClientRect(), fBox = field.getBoundingClientRect();
       const dogTop = dogBox.top - fBox.top + dogBox.height * 0.15;
