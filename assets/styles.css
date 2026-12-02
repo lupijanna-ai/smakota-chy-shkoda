@@ -169,3 +169,11 @@ button { font: inherit; color: inherit; }
 .overlay--start .body { font-size: 16px; line-height: 1.35; color: #fff; }
 .overlay--start .label { font-size: 16px; line-height: 1; letter-spacing: .02em; color: rgba(255,255,255,.7); }
 .overlay--start .btn { min-height: 44px; padding: 10px 24px; }
+/* Екран помилки: компактніше, щоб опис і всі кнопки вміщались без прокрутки */
+#ov-bad { gap: 10px; padding: 20px; }
+#ov-bad .big-emo { font-size: 52px; }
+#ov-bad .big-emo img { width: 92px; height: 60px; }
+#ov-bad .h2 { font-size: 21px; }
+#ov-bad .body { font-size: 14px; line-height: 1.35; }
+#ov-bad .btn { min-height: 46px; padding: 10px 20px; }
+#ov-bad .linkbtn { padding: 4px 8px; }
