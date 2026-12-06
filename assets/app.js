@@ -139,7 +139,9 @@
       this.showOverlay(null);
       this.running = true; this.score = 0; this.caught = 0; setControls(true);
       this.timeLeft = ROUND; this.elapsed = 0; this.spawnIn = 400; this.last = performance.now();
-      this.goodBag = []; this.badBag = [];
+      // Мішечки не скидаємо між раундами: продукти, що не встигли впасти, підуть першими в наступному раунді.
+      // Скидаємо лише при зміні тварини.
+      if (this.bagPet !== this.pet) { this.goodBag = []; this.badBag = []; this.bagPet = this.pet; }
       this.setLane(1); this.updateHud();
       this.raf = requestAnimationFrame(t => this.tick(t));
     },
