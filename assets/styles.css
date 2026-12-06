@@ -204,7 +204,7 @@ button { font: inherit; color: inherit; }
 .field--s #ov-bad .btn--ghost { min-height: 40px; }
 /* Яйце: трохи менше й вище, на рівні заголовка */
 .card__media--egg { align-items: flex-start; padding-top: 2px; }
-.card__media--egg img { max-height: 58px; }
+.card__media--egg img { max-height: 64px; }
 /* Бокал вина вузький і високий — у грі даємо йому більше висоти */
 .item--alcohol { height: 100px; }
 .item--alcohol img { height: 100px; width: auto; max-width: 80%; }
