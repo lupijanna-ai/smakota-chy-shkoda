@@ -45,7 +45,29 @@
       list.appendChild(sec);
     }
   }
-  $$('.toggle__seg').forEach(b => b.addEventListener('click', () => { pet = b.dataset.pet; renderGuide(); }));
+  // Перегортання сторінки: «Собаки» праворуч — сторінка їде ліворуч, «Коти» — навпаки
+  const PET_ORDER = $$('.toggle__seg').map(b => b.dataset.pet);
+  let flipping = null;
+  function flipTo(next) {
+    if (next === pet) return;
+    const dir = PET_ORDER.indexOf(next) > PET_ORDER.indexOf(pet) ? 1 : -1;
+    const box = $('#cards');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !box.animate;
+    pet = next;
+    if (still) { renderGuide(); return; }
+    $$('.toggle__seg').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pet === pet)));
+    if (flipping) flipping.cancel();
+    const ease = 'cubic-bezier(.4,0,.2,1)';
+    const out = box.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 28}%)`, opacity: 0 }], { duration: 200, easing: ease, fill: 'forwards' });
+    flipping = out;
+    out.onfinish = () => {
+      renderGuide();
+      out.cancel();
+      flipping = box.animate([{ transform: `translateX(${dir * 28}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      flipping.onfinish = () => { flipping = null; };
+    };
+  }
+  $$('.toggle__seg').forEach(b => b.addEventListener('click', () => flipTo(b.dataset.pet)));
   (function renderSources() {
     const ul = $('#sources');
     for (const s of Object.values(window.SOURCES)) {

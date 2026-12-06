@@ -227,8 +227,7 @@ button { font: inherit; color: inherit; }
 .screen { animation: screen-in .38s cubic-bezier(.2,.7,.3,1) both; }
 .overlay { animation: fade-in .28s ease-out both; }
 .overlay > * { animation: ov-in .32s cubic-bezier(.2,.7,.3,1) both; }
-.group { animation: fade-in .3s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .screen, .overlay, .overlay > *, .group { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .screen, .overlay, .overlay > * { animation: none !important; } }
 
 /* Курсор-лапка і ефекти натискання: лише комп'ютер (миша/тачпад) */
 @media (hover: hover) and (pointer: fine) {
@@ -253,3 +252,6 @@ button { font: inherit; color: inherit; }
   .pick__btn:active { transform: scale(.96); transition-duration: .08s; }
   .btn:disabled:hover, .btn:disabled:active { transform: none; }
 }
+
+/* Щоб перегортання довідника не давало горизонтальної прокрутки */
+html, body { overflow-x: clip; }
