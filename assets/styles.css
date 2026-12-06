@@ -16,7 +16,7 @@
   --dark-bg: #1D1D1B;
   --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px; --space-32: 32px;
   --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px; --radius-pill: 999px;
-  color-scheme: light;
+  color-scheme: light dark; /* сайт має власну темну тему — браузер не має затемнювати його примусово */
 }
 
 * { box-sizing: border-box; }
