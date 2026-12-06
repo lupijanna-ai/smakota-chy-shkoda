@@ -225,3 +225,27 @@ button { font: inherit; color: inherit; }
 .overlay > * { animation: ov-in .32s cubic-bezier(.2,.7,.3,1) both; }
 .group { animation: fade-in .3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .screen, .overlay, .overlay > *, .group { animation: none !important; } }
+
+/* Курсор-лапка і ефекти натискання: лише комп'ютер (миша/тачпад) */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --paw: url("img/cursor-paw-dark.svg") 5 5, auto;           /* темна лапка з білим контуром — на світлому фоні */
+    --paw-press: url("img/cursor-paw-dark-press.svg") 4 4, auto;
+    --paw-light: url("img/cursor-paw-light.svg") 5 5, auto;     /* біла лапка з темним контуром — на темному й червоному */
+    --paw-light-press: url("img/cursor-paw-light-press.svg") 4 4, auto;
+  }
+  html, body, a, button, summary, .lane, .btn, .pick__btn, .toggle__seg, .linkbtn { cursor: var(--paw); }
+  a:active, button:active, summary:active, .btn:active, .toggle__seg:active { cursor: var(--paw-press); }
+  .field, .field *, .btn--dark, .btn--primary, .toggle__seg[aria-selected="true"] { cursor: var(--paw-light); }
+  .field :active, .field:active, .btn--dark:active, .btn--primary:active, .toggle__seg[aria-selected="true"]:active { cursor: var(--paw-light-press); }
+  .btn--dark:disabled { cursor: var(--paw); }
+  input, textarea, [contenteditable] { cursor: text; }
+
+  .btn, .pick__btn, .toggle__seg, .linkbtn, .back, .logo { transition: transform .16s cubic-bezier(.3,.7,.4,1.4), background-color .2s ease; }
+  .btn:hover, .linkbtn:hover, .back:hover, .logo:hover { transform: scale(1.04); }
+  .pick__btn:hover { transform: scale(1.03); }
+  .toggle__seg:hover { transform: scale(1.03); }
+  .btn:active, .linkbtn:active, .back:active, .logo:active, .toggle__seg:active { transform: scale(.94); transition-duration: .08s; }
+  .pick__btn:active { transform: scale(.96); transition-duration: .08s; }
+  .btn:disabled:hover, .btn:disabled:active { transform: none; }
+}
