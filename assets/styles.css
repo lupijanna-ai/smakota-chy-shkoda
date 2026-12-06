@@ -300,3 +300,7 @@ html, body { overflow-x: clip; }
 }
 /* Кнопки головної над фото песика */
 .screen--home > .actions { z-index: 2; }
+/* «Змінити тварину» трохи нижче від кнопок */
+.overlay .linkbtn[data-repick] { margin-top: 10px; }
+.field--m .overlay .linkbtn[data-repick] { margin-top: 8px; }
+.field--s .overlay .linkbtn[data-repick] { margin-top: 6px; }
