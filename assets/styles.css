@@ -265,3 +265,7 @@ html, body { overflow-x: clip; }
 .field--s #ov-bad .ov-group--text { gap: 9px; }
 .field--s #ov-bad .big-emo img { width: 120px; height: 76px; }
 .field--s #ov-bad #bad-emo[data-id="alcohol"] img { height: 96px; }
+
+/* Довідник: точкові розміри фото */
+.card__media--alcohol img { max-height: 86px; }
+.card__media--dough img, .card__media--chips img { max-width: 72px; max-height: 58px; }
