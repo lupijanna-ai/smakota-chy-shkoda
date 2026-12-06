@@ -88,12 +88,16 @@
       </div>
       <div class="overlay" id="ov-bad" hidden>
         <div class="big-emo" id="bad-emo"></div>
-        <h2 class="h2 light" id="bad-title">Ой!</h2>
-        <p class="body" id="bad-text"></p>
-        <p class="small light-muted">Рахунок: <b id="bad-score">0</b></p>
-        <button class="btn btn--primary" data-restart>Зіграти ще</button>
-        <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
-        <button class="linkbtn" data-repick>Змінити тварину</button>
+        <div class="ov-group ov-group--text">
+          <h2 class="h2 light" id="bad-title">Ой!</h2>
+          <p class="body" id="bad-text"></p>
+        </div>
+        <div class="ov-group">
+          <p class="small light-muted">Рахунок: <b id="bad-score">0</b></p>
+          <button class="btn btn--primary" data-restart>Зіграти ще</button>
+          <a class="btn btn--ghost" href="#/dovidnyk">Відкрити довідник</a>
+          <button class="linkbtn" data-repick>Змінити тварину</button>
+        </div>
       </div>
       <div class="overlay" id="ov-end" hidden>
         <span class="label light-muted">Раунд завершено</span>

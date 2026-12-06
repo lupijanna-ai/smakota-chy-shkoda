@@ -171,13 +171,38 @@ button { font: inherit; color: inherit; }
 .overlay--start .label { font-size: 16px; line-height: 1; letter-spacing: .02em; color: rgba(255,255,255,.7); }
 .overlay--start .btn { min-height: 44px; padding: 10px 24px; }
 /* Екран помилки: компактніше, щоб опис і всі кнопки вміщались без прокрутки */
-#ov-bad { gap: 10px; padding: 20px; }
-#ov-bad .big-emo { font-size: 52px; }
-#ov-bad .big-emo img { width: 92px; height: 60px; }
-#ov-bad .h2 { font-size: 21px; }
-#ov-bad .body { font-size: 14px; line-height: 1.35; }
-#ov-bad .btn { min-height: 46px; padding: 10px 20px; }
-#ov-bad .linkbtn { padding: 4px 8px; }
+/* Екран помилки — за Figma «Гра / Помилка»: блоки через 26 px, всередині 10 і 12 px */
+#ov-bad { gap: 26px; padding: 24px; }
+#ov-bad .ov-group { gap: 12px; }
+#ov-bad .ov-group--text { gap: 10px; }
+#ov-bad .big-emo { font-size: 56px; }
+#ov-bad .big-emo img { width: 110px; height: 72px; }
+#ov-bad .h2 { font-size: 22px; line-height: 1.04; }
+#ov-bad .body { font-size: 15px; line-height: 1.35; }
+#ov-bad .small { font-size: 13px; line-height: 1.35; }
+#ov-bad .btn { min-height: 40px; padding: 10px 20px; }
+#ov-bad .btn--ghost { min-height: 44px; }
+#ov-bad .linkbtn { padding: 0 8px; line-height: 1; }
 /* Неактивні кнопки керування (до старту й після кінця раунду) */
 .btn--dark:disabled { background: #D6D6D6; color: #8C8B87; cursor: default; }
 .btn--dark:disabled:active { transform: none; }
+/* Поле гри — контейнер, щоб екран помилки підлаштовувався під реальну висоту поля:
+   на високих екранах відступи як у макеті, на нижчих — щільніше, без прокрутки */
+.field { container-type: size; }
+@container (max-height: 560px) {
+  #ov-bad { gap: 16px; padding: 18px 24px; }
+  #ov-bad .ov-group { gap: 10px; }
+  #ov-bad .ov-group--text { gap: 8px; }
+  #ov-bad .big-emo img { width: 96px; height: 62px; }
+  #ov-bad .body { font-size: 14px; }
+}
+@container (max-height: 470px) {
+  #ov-bad { gap: 12px; padding: 14px 24px; }
+  #ov-bad .ov-group { gap: 8px; }
+  #ov-bad .ov-group--text { gap: 6px; }
+  #ov-bad .big-emo img { width: 80px; height: 50px; }
+  #ov-bad .h2 { font-size: 20px; }
+  #ov-bad .body { font-size: 13.5px; line-height: 1.3; }
+  #ov-bad .btn { min-height: 38px; padding: 8px 18px; }
+  #ov-bad .btn--ghost { min-height: 40px; }
+}
