@@ -177,3 +177,6 @@ button { font: inherit; color: inherit; }
 #ov-bad .body { font-size: 14px; line-height: 1.35; }
 #ov-bad .btn { min-height: 46px; padding: 10px 20px; }
 #ov-bad .linkbtn { padding: 4px 8px; }
+/* Неактивні кнопки керування (до старту й після кінця раунду) */
+.btn--dark:disabled { background: #D6D6D6; color: #8C8B87; cursor: default; }
+.btn--dark:disabled:active { transform: none; }

@@ -64,7 +64,8 @@
   const HEROES = { dogs: { src: 'assets/img/pick-dog.webp', alt: 'Песик' }, cats: { src: 'assets/img/pick-cat.webp', alt: 'Котик' } };
   const gamePool = p => window.GUIDE[p].filter(i => !(window.GAME_SKIP || []).includes(i.id));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const visual = it => it.img ? `<img src="${imgSrc(it.img)}" alt="">` : it.emoji;
+  // У грі можна мати окреме фото (gameImg), наприклад скло на чорному фоні
+  const visual = it => (it.gameImg || it.img) ? `<img src="${imgSrc(it.gameImg || it.img)}" alt="">` : it.emoji;
   let GOOD = [], BAD = [];
 
   function choosePet(p) {
@@ -75,6 +76,9 @@
     dogEl.classList.toggle('is-cat', p === 'cats');
   }
 
+  // Кнопки «Ліворуч/Праворуч» активні лише під час раунду
+  const setControls = on => ['#btn-left', '#btn-right'].forEach(id => { $(id).disabled = !on; });
+
   const game = {
     running: false, pet: null, lane: 1, score: 0, timeLeft: ROUND, items: [], last: 0, spawnIn: 0,
     caught: 0, raf: 0, elapsed: 0,
@@ -84,7 +88,7 @@
     start() {
       this.stop(true);
       this.showOverlay(null);
-      this.running = true; this.score = 0; this.caught = 0;
+      this.running = true; this.score = 0; this.caught = 0; setControls(true);
       this.timeLeft = ROUND; this.elapsed = 0; this.spawnIn = 400; this.last = performance.now();
       this.goodBag = []; this.badBag = [];
       this.setLane(1); this.updateHud();
@@ -92,7 +96,7 @@
     },
     clearItems() { this.items.forEach(i => i.el.parentNode && field.removeChild(i.el)); this.items = []; },
     stop(clear) {
-      this.running = false; cancelAnimationFrame(this.raf);
+      this.running = false; cancelAnimationFrame(this.raf); setControls(false);
       if (clear) { this.clearItems(); this.score = 0; this.timeLeft = ROUND; this.updateHud(); this.setLane(1); }
     },
     setLane(l) {
@@ -162,7 +166,7 @@
     },
     bump(cls) { dogEl.classList.toggle('is-hit', false); dogEl.classList.toggle('is-yum', false); void dogEl.offsetWidth; dogEl.classList.add(cls); },
     lose(def) {
-      this.running = false; cancelAnimationFrame(this.raf);
+      this.running = false; cancelAnimationFrame(this.raf); setControls(false);
       $('#bad-emo').innerHTML = visual(def);
       $('#bad-title').textContent = `${def.name} — шкода`;
       $('#bad-text').textContent = def.gameText || def.text;
@@ -170,7 +174,7 @@
       this.showOverlay(ovBad);
     },
     end() {
-      this.running = false; this.timeLeft = 0; this.updateHud();
+      this.running = false; this.timeLeft = 0; this.updateHud(); setControls(false);
       this.clearItems();
       $('#end-score').textContent = this.score;
       $('#end-text').textContent = this.score >= 15 ? 'Чудово! Ви знаєте, чим пригощати хвостика.'
