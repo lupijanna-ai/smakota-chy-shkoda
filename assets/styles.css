@@ -206,3 +206,12 @@ button { font: inherit; color: inherit; }
   #ov-bad .btn { min-height: 38px; padding: 8px 18px; }
   #ov-bad .btn--ghost { min-height: 40px; }
 }
+/* Яйце: трохи менше й вище, на рівні заголовка */
+.card__media--egg { align-items: flex-start; padding-top: 2px; }
+.card__media--egg img { max-height: 58px; }
+/* Бокал вина вузький і високий — у грі даємо йому більше висоти */
+.item--alcohol { height: 100px; }
+.item--alcohol img { height: 100px; width: auto; max-width: 80%; }
+#ov-bad #bad-emo[data-id="alcohol"] img { height: 120px; width: auto; }
+@container (max-height: 560px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 96px; } }
+@container (max-height: 470px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 80px; } }

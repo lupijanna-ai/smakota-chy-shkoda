@@ -34,7 +34,7 @@
         const el = document.createElement('article');
         el.className = `card ${it.bad ? 'card--bad' : 'card--good'}`;
         const media = it.img
-          ? `<div class="card__media"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
+          ? `<div class="card__media card__media--${it.id}"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
           : `<div class="card__media card__media--emoji" aria-hidden="true">${it.emoji}</div>`;
         el.innerHTML = `${media}<div class="card__body">
             <h4 class="card__title">${esc(it.name)}</h4>
@@ -118,12 +118,16 @@
       if (!free.length) return;
       const lane = free[Math.floor(Math.random() * free.length)];
       // «Мішечки»: кожен продукт випадає по разу, перш ніж почнуться повтори
-      const good = Math.random() < 0.5;
+      // Від шкідливого завжди має бути змога ухилитися: новий шкідливий продукт з'являється,
+      // лише коли попередній уже пролетів ~40% висоти поля (інакше падає корисний)
+      const H = field.clientHeight;
+      const badNear = this.items.some(i => i.def.bad && i.y < H * 0.4);
+      const good = badNear || Math.random() < 0.35;
       const bag = good ? this.goodBag : this.badBag;
       if (!bag.length) bag.push(...shuffle(good ? GOOD : BAD));
       const def = bag.pop();
       const el = document.createElement('div');
-      el.className = 'item'; el.innerHTML = visual(def); el.setAttribute('aria-hidden', 'true');
+      el.className = `item item--${def.id}`; el.innerHTML = visual(def); el.setAttribute('aria-hidden', 'true');
       el.dataset.good = def.bad ? '0' : '1';
       field.appendChild(el);
       const it = { def, lane, y: -70, el, done: false };
@@ -167,7 +171,7 @@
     bump(cls) { dogEl.classList.toggle('is-hit', false); dogEl.classList.toggle('is-yum', false); void dogEl.offsetWidth; dogEl.classList.add(cls); },
     lose(def) {
       this.running = false; cancelAnimationFrame(this.raf); setControls(false);
-      $('#bad-emo').innerHTML = visual(def);
+      $('#bad-emo').innerHTML = visual(def); $('#bad-emo').dataset.id = def.id;
       $('#bad-title').textContent = `${def.gameName || def.name} — шкода`;
       $('#bad-text').textContent = def.gameText || def.text;
       $('#bad-score').textContent = this.score;
