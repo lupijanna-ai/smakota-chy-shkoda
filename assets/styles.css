@@ -10,7 +10,7 @@
   --text-muted: #5C5B57;
   --text-on-accent: #FFFFFF;
   --accent: #C93221;
-  --accent-strong: #E30613;
+  --accent-strong: #C93221;
   --line: #D6D6D6;
   --safe: #7FB81E;
   --dark-bg: #1D1D1B;
@@ -283,7 +283,7 @@ html, body { overflow-x: clip; }
     --text-muted: #A8A7A2;
     --line: #33322F;
     --dark-bg: #000000;
-    --accent-strong: #F0392E;
+    --accent-strong: #C93221;
     --safe: #7FB81E;
     color-scheme: dark;
   }
