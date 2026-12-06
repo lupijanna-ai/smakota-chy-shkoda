@@ -12,7 +12,7 @@
   --accent: #C93221;
   --accent-strong: #E30613;
   --line: #D6D6D6;
-  --safe: #009640;
+  --safe: #7FB81E;
   --dark-bg: #1D1D1B;
   --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px; --space-32: 32px;
   --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px; --radius-pill: 999px;
@@ -284,7 +284,7 @@ html, body { overflow-x: clip; }
     --line: #33322F;
     --dark-bg: #000000;
     --accent-strong: #F0392E;
-    --safe: #22B35E;
+    --safe: #7FB81E;
     color-scheme: dark;
   }
   .btn--dark, .toggle__seg[aria-selected="true"] { background: #F2F1ED; color: #111110; }
