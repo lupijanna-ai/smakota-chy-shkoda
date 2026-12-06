@@ -298,3 +298,5 @@ html, body { overflow-x: clip; }
   .btn--dark, .toggle__seg[aria-selected="true"] { cursor: url("img/cursor-paw-dark.svg") 5 5, auto; }
   .btn--dark:active, .toggle__seg[aria-selected="true"]:active { cursor: url("img/cursor-paw-dark-press.svg") 4 4, auto; }
 }
+/* Кнопки головної над фото песика */
+.screen--home > .actions { z-index: 2; }
