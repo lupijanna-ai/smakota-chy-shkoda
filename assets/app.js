@@ -3,6 +3,16 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const imgSrc = name => `assets/img/${name}.webp`;
+  // Типографіка: короткі слова (в, у, з, і, й, а, я, до, на, не, чи, та…) прив'язуємо нерозривним пробілом
+  // до наступного слова, а тире — до попереднього, щоб вони не висіли в кінці чи на початку рядка
+  const nb = t => String(t)
+    .replace(/(^|[\s\u00A0(«„"])([А-ЩЬЮЯЄІЇҐа-щьюяєіїґ'’]{1,2}|та|Та|що|Що|але|Але) (?=\S)/g, '$1$2\u00A0')
+    .replace(/(^|[\s\u00A0(«„"])([А-ЩЬЮЯЄІЇҐа-щьюяєіїґ'’]{1,2}|та|Та|що|Що|але|Але) (?=\S)/g, '$1$2\u00A0')
+    .replace(/ —/g, '\u00A0—');
+  function nbDom(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest('script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- Маршрутизація (хеш, щоб працювало на GitHub Pages) ---------- */
@@ -37,8 +47,8 @@
           ? `<div class="card__media card__media--${it.id}"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
           : `<div class="card__media card__media--emoji" aria-hidden="true">${it.emoji}</div>`;
         el.innerHTML = `${media}<div class="card__body">
-            <h4 class="card__title">${esc(it.name)}</h4>
-            <p class="card__text">${esc(it.text)}</p>
+            <h4 class="card__title">${esc(nb(it.name))}</h4>
+            <p class="card__text">${esc(nb(it.text))}</p>
           </div>`;
         box.appendChild(el);
       }
@@ -89,9 +99,22 @@
   // У грі можна мати окреме фото (gameImg), наприклад скло на чорному фоні
   const visual = it => (it.gameImg || it.img) ? `<img src="${imgSrc(it.gameImg || it.img)}" alt="">` : it.emoji;
   let GOOD = [], BAD = [];
+  // Попереднє завантаження фото гри: інакше на мобільному інтернеті продукт «вискакує» посеред доріжки,
+  // коли фото довантажилося вже під час падіння
+  const imgCache = {};
+  const imgName = it => it.gameImg || it.img;
+  function preload(list) {
+    for (const it of list) {
+      const n = imgName(it); if (!n || imgCache[n]) continue;
+      const im = new Image(); im.decoding = 'async'; im.src = imgSrc(n);
+      imgCache[n] = im; if (im.decode) im.decode().catch(() => {});
+    }
+  }
+  const isReady = it => { const n = imgName(it); if (!n) return true; const im = imgCache[n]; return !!(im && im.complete && im.naturalWidth); };
 
   function choosePet(p) {
     game.pet = p; pet = p; renderGuide();
+    preload(gamePool(p));
     GOOD = gamePool(p).filter(i => !i.bad);
     BAD = gamePool(p).filter(i => i.bad);
     dogImg.src = HEROES[p].src; dogImg.alt = HEROES[p].alt;
@@ -109,7 +132,7 @@
     running: false, pet: null, lane: 1, score: 0, timeLeft: ROUND, items: [], last: 0, spawnIn: 0,
     caught: 0, raf: 0, elapsed: 0,
 
-    ready() { this.stop(true); this.showOverlay(ovStart); },
+    ready() { this.stop(true); this.showOverlay(ovStart); preload(gamePool('dogs')); preload(gamePool('cats')); },
     showOverlay(o) { sizeField(); [ovStart, ovBad, ovEnd].forEach(x => { x.hidden = x !== o; }); },
     start() {
       this.stop(true);
@@ -151,12 +174,15 @@
       const good = badNear || Math.random() < 0.35;
       const bag = good ? this.goodBag : this.badBag;
       if (!bag.length) bag.push(...shuffle(good ? GOOD : BAD));
-      const def = bag.pop();
+      // беремо продукт, фото якого вже завантажене; неготові лишаються в мішечку на потім
+      const k = bag.map(isReady).lastIndexOf(true);
+      if (k < 0) return;
+      const def = bag.splice(k, 1)[0];
       const el = document.createElement('div');
       el.className = `item item--${def.id}`; el.innerHTML = visual(def); el.setAttribute('aria-hidden', 'true');
       el.dataset.good = def.bad ? '0' : '1';
       field.appendChild(el);
-      const it = { def, lane, y: -70, el, done: false };
+      const it = { def, lane, y: -((el.offsetHeight || 64) + 8), el, done: false };
       this.items.push(it); this.place(it);
     },
     place(it) { it.el.style.transform = `translate(${it.lane * 100}%, ${it.y}px)`; },
@@ -198,8 +224,8 @@
     lose(def) {
       this.running = false; cancelAnimationFrame(this.raf); setControls(false);
       $('#bad-emo').innerHTML = visual(def); $('#bad-emo').dataset.id = def.id;
-      $('#bad-title').textContent = `${def.gameName || def.name} — шкода`;
-      $('#bad-text').textContent = def.gameText || def.text;
+      $('#bad-title').textContent = nb(`${def.gameName || def.name} — шкода`);
+      $('#bad-text').textContent = nb(def.gameText || def.text);
       $('#bad-score').textContent = this.score;
       this.showOverlay(ovBad);
     },
@@ -207,9 +233,9 @@
       this.running = false; this.timeLeft = 0; this.updateHud(); setControls(false);
       this.clearItems();
       $('#end-score').textContent = this.score;
-      $('#end-text').textContent = this.score >= 15 ? 'Чудово! Ви знаєте, чим пригощати хвостика.'
+      $('#end-text').textContent = nb(this.score >= 15 ? 'Чудово! Ви знаєте, чим пригощати хвостика.'
         : this.score >= 8 ? 'Непогано! Спробуйте ще раз, щоб спіймати більше.'
-        : 'Загляньте в довідник і спробуйте ще.';
+        : 'Загляньте в довідник і спробуйте ще.');
       this.showOverlay(ovEnd);
     },
     state() { return { running: this.running, pet: this.pet, lane: this.lane, score: this.score, timeLeft: this.timeLeft, items: this.items.map(i => ({ id: i.def.id, bad: !!i.def.bad, lane: i.lane, y: Math.round(i.y) })), caught: this.caught }; }
@@ -232,6 +258,7 @@
     else if (!document.hidden && game.paused) { game.paused = false; game.running = true; game.last = performance.now(); game.raf = requestAnimationFrame(t => game.tick(t)); }
   });
 
+  nbDom(document.body);
   window.addEventListener('hashchange', route);
   route();
 })();
