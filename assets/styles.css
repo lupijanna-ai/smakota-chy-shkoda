@@ -212,9 +212,13 @@ button { font: inherit; color: inherit; }
 /* Бокал вина вузький і високий — у грі даємо йому більше висоти */
 .item--alcohol { height: 100px; }
 .item--alcohol img { height: 100px; width: auto; max-width: 80%; }
-#ov-bad #bad-emo[data-id="alcohol"] img { height: 120px; width: auto; }
-@container (max-height: 560px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 96px; } }
-@container (max-height: 470px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 80px; } }
+#ov-bad #bad-emo[data-id="alcohol"] img { height: 140px; width: auto; }
+@container (max-height: 560px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 116px; } }
+@container (max-height: 470px) { #ov-bad #bad-emo[data-id="alcohol"] img { height: 92px; } }
+/* Більше повітря між картинкою й заголовком */
+#ov-bad #bad-emo { margin-bottom: 14px; }
+@container (max-height: 560px) { #ov-bad #bad-emo { margin-bottom: 12px; } }
+@container (max-height: 470px) { #ov-bad #bad-emo { margin-bottom: 8px; } }
 
 /* М'які переходи між екранами (вимикаються при prefers-reduced-motion правилом вище) */
 @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
