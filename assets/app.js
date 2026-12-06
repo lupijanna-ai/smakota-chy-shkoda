@@ -101,12 +101,16 @@
   // Кнопки «Ліворуч/Праворуч» активні лише під час раунду
   const setControls = on => ['#btn-left', '#btn-right'].forEach(id => { $(id).disabled = !on; });
 
+  // Класи висоти поля для компактних екранів (замість container queries: у полі-флексі вони бачать висоту 0)
+  function sizeField() { const h = field.clientHeight; field.classList.toggle('field--m', h <= 560); field.classList.toggle('field--s', h <= 470); }
+  window.addEventListener('resize', sizeField);
+
   const game = {
     running: false, pet: null, lane: 1, score: 0, timeLeft: ROUND, items: [], last: 0, spawnIn: 0,
     caught: 0, raf: 0, elapsed: 0,
 
     ready() { this.stop(true); this.showOverlay(ovStart); },
-    showOverlay(o) { [ovStart, ovBad, ovEnd].forEach(x => { x.hidden = x !== o; }); },
+    showOverlay(o) { sizeField(); [ovStart, ovBad, ovEnd].forEach(x => { x.hidden = x !== o; }); },
     start() {
       this.stop(true);
       this.showOverlay(null);
