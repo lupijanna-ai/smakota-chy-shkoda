@@ -44,7 +44,7 @@
         const el = document.createElement('article');
         el.className = `card ${it.bad ? 'card--bad' : 'card--good'}`;
         const media = it.img
-          ? `<div class="card__media card__media--${it.id}"><img src="${imgSrc(it.img)}" alt="" loading="lazy"></div>`
+          ? `<div class="card__media card__media--${it.id}"><picture>${it.gameImg ? `<source srcset="${imgSrc(it.gameImg)}" media="(prefers-color-scheme: dark)">` : ''}<img src="${imgSrc(it.img)}" alt="" loading="lazy"></picture></div>`
           : `<div class="card__media card__media--emoji" aria-hidden="true">${it.emoji}</div>`;
         el.innerHTML = `${media}<div class="card__body">
             <h4 class="card__title">${esc(nb(it.name))}</h4>

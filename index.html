@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>Смакота чи шкода?</title>
@@ -15,9 +16,9 @@
 <body>
   <!-- ГОЛОВНА -->
   <main id="home" class="screen screen--home" data-screen="home">
-    <img class="home__cat" src="assets/img/home-cat.webp" alt="Кошеня з цікавістю зазирає в кадр" width="203" height="234">
+    <picture class="home__cat"><source srcset="assets/img/home-cat-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/home-cat.webp" alt="Кошеня з цікавістю зазирає в кадр" width="203" height="234"></picture>
     <header class="topbar">
-      <a class="logo" href="#/"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="104" height="47"></a>
+      <a class="logo" href="#/"><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="104" height="47"></picture></a>
     </header>
 
     <div class="intro">
@@ -29,7 +30,7 @@
       <a class="btn btn--primary" href="#/gra">Зіграти</a>
       <a class="btn btn--secondary" href="#/dovidnyk">Відкрити довідник</a>
     </nav>
-    <img class="home__dog" src="assets/img/home-dog.webp" alt="Песик дивиться вгору" width="211" height="264">
+    <picture class="home__dog"><source srcset="assets/img/home-dog-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/home-dog.webp" alt="Песик дивиться вгору" width="211" height="264"></picture>
     <p class="small muted foot">Навчальна концепція кампанії для «Сільпо»<br>Дизайнерка Анна Лупій · Керівниця Катя Дідик<br>ЛНАМ · Кафедра ГД · 2026</p>
   </main>
 
@@ -37,7 +38,7 @@
   <main id="guide" class="screen" data-screen="guide" hidden>
     <header class="topbar">
       <a class="back" href="#/">← Головна</a>
-      <a class="logo logo--sm" href="#/"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="88" height="40"></a>
+      <a class="logo logo--sm" href="#/"><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="88" height="40"></picture></a>
     </header>
     <h2 class="h2">Довідник</h2>
     <p class="body muted">Оберіть, яку тваринку хочете пригостити, та&nbsp;подивіться, що їй шкодить, а що можна дати трохи як&nbsp;ласощі</p>
@@ -61,7 +62,7 @@
   <main id="game" class="screen screen--game" data-screen="game" hidden>
     <header class="topbar">
       <a class="back" href="#/">← Головна</a>
-      <a class="logo logo--sm" href="#/"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="88" height="40"></a>
+      <a class="logo logo--sm" href="#/"><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.svg" alt="Смакота чи шкода? Сільпо" width="88" height="40"></picture></a>
     </header>
     <div class="hud">
       <div><span class="label muted">Бали</span><b class="score" id="score">0</b></div>
